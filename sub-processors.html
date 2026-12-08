@@ -148,7 +148,7 @@
     <main>
       <p class="brand">AccessFlows</p>
       <h1>Sub-processors</h1>
-      <p class="meta">Version 2026-11.1 · Effective 26 November 2026</p>
+      <p class="meta">Version 2026-12.1 · Effective 8 December 2026</p>
 
       <p class="lede">
         The services that handle data on our behalf, what each one holds, and where it sits. This is the
@@ -169,11 +169,22 @@
           <tr>
             <td><strong>Supabase</strong></td>
             <td>
-              Accounts and sessions, the database (synchronised workspaces, shared collections, plans,
-              verification requests), and object storage (avatars, share artwork, snapshot payloads,
-              verification documents, shared workspaces).
+              Accounts and sessions, the database (synchronised workspaces, shared collections, P2P
+              share session metadata and terms-acceptance records, plans, verification requests),
+              real-time signaling for P2P connections (never P2P file contents), and object storage
+              (avatars, share artwork, snapshot payloads, verification documents, shared workspaces).
             </td>
             <td>Japan (Tokyo)</td>
+          </tr>
+          <tr>
+            <td><strong>Cloudflare</strong></td>
+            <td>
+              Hosting of the marketing site and P2P web receiver (<code>/share</code>) on Cloudflare
+              Pages, and temporary TURN relay forwarding for encrypted peer-to-peer file transfers when
+              two devices cannot connect directly through firewalls. File payloads are forwarded in
+              transit only and are not stored.
+            </td>
+            <td>Global edge network</td>
           </tr>
           <tr>
             <td><strong>Creem</strong></td>
@@ -186,9 +197,10 @@
           <tr>
             <td><strong>Zoho</strong></td>
             <td>
-              The mailboxes the service writes to and from: <code>no-reply@</code> sends account
-              notices, and <code>support@</code> and <code>legal@</code> receive replies. It handles an
-              email address, the content of a notice, and whatever a person puts in a reply.
+              The mailboxes the service writes to and from: <code>no-reply@</code> sends account notices
+              and Private P2P Share email invitations, and <code>support@</code> and
+              <code>legal@</code> receive replies. It handles an email address, the content of a notice
+              or invitation, and whatever a person puts in a reply.
             </td>
             <td>United States (Zoho Mail)</td>
           </tr>
@@ -255,7 +267,7 @@
         See also the <a href="./terms.html">Terms of Service</a>,
         the <a href="./privacy.html">Privacy Policy</a> and the
         <a href="./security.html">Security</a> page. This page is
-        <code>Version 2026-11.1</code>, effective 26 November 2026.
+        <code>Version 2026-12.1</code>, effective 8 December 2026.
       </footer>
     </main>
   </body>

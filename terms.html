@@ -183,12 +183,13 @@
     <main>
       <p class="brand">AccessFlows</p>
       <h1>Terms of Service</h1>
-      <p class="meta">Version 2026-11.6 · Effective 26 November 2026</p>
+      <p class="meta">Version 2026-12.1 · Effective 8 December 2026</p>
 
       <p class="lede">
-        These terms are the agreement between you and AccessFlows for your account and for the services
-        that run behind it. Read them before you create an account — creating one, or continuing with
-        Google, GitHub or Microsoft, means you accept them.
+        These terms are the agreement between you and AccessFlows for your account, the services that
+        run behind it, and any peer-to-peer (P2P) file share you create or open. Read them before you
+        create an account or start a share — signing in, continuing with Google, GitHub or Microsoft,
+        or creating or opening a P2P share link (even without an account) means you accept them.
       </p>
 
       <div class="who">
@@ -212,14 +213,15 @@
 
       <h2>1. What these terms cover</h2>
       <p>
-        AccessFlows is an API development application that runs on your computer. Its source code is
-        released under the MIT licence, so the software itself is yours to use, change and share under
-        that licence.
+        AccessFlows is an API development and device-sharing platform with desktop and mobile
+        applications that run on your devices. The desktop application's source code is released under
+        the MIT licence, so that software is yours to use, change and share under that licence.
       </p>
       <p>These terms cover the parts that are ours to run:</p>
       <ul>
         <li>the account you sign in with;</li>
-        <li>the synchronisation of a workspace, and sharing — private shares and the Community directory;</li>
+        <li>the synchronisation of a workspace, and collection sharing — private shares and the Community directory;</li>
+        <li>direct peer-to-peer (P2P) file sharing, including connection signaling, temporary relay access, Private Share email invitations, and the web receiver;</li>
         <li>the paid plans and everything about paying for them.</li>
       </ul>
       <p>
@@ -234,10 +236,11 @@
       <dl class="terms">
         <dt>Service</dt>
         <dd>
-          Everything we run for you: the account, the synchronisation, sharing, the Community
-          directory, billing, and anything else reached through the application that needs a server.
-          The application on your computer is not the Service; it is software you have under the MIT
-          licence.
+          Everything we run for you: the account, the synchronisation, collection sharing, the
+          Community directory, P2P file sharing infrastructure (signaling, relay credentials, Private
+          Share access checks and email invitations, and the web receiver), billing, and anything else
+          reached through the applications that needs a server. The open-source application on your
+          computer is not the Service; it is software you have under the MIT licence.
         </dd>
 
         <dt>Account</dt>
@@ -272,17 +275,28 @@
 
         <dt>Your Content</dt>
         <dd>
-          The collections, requests, environments, scripts and other material you create in the
-          application or synchronise to your account. It does not include the software, our
-          documentation, or material another person published.
+          The collections, requests, environments, scripts, files and any other material you create in
+          the applications, synchronise to your account, publish as a collection share, or transmit to
+          another person through P2P file sharing. It does not include the software, our documentation,
+          or material another person published or shared.
         </dd>
 
         <dt>Share</dt>
         <dd>
-          A collection you publish to our servers so somebody else can open it. A
-          <strong>private share</strong> is addressed to the people you name; a
-          <strong>Community share</strong> is published to the Community directory, where anyone with
-          the link can open it. Section 7 says what each one lets other people do.
+          Either a <strong>collection share</strong> published to our servers (a
+          <strong>private share</strong> addressed to the people you name, or a
+          <strong>Community share</strong> published to the Community directory), or a
+          <strong>P2P share</strong> transmitted directly between devices. Section 7 explains how each
+          one works and what it lets other people do.
+        </dd>
+
+        <dt>P2P Share</dt>
+        <dd>
+          A temporary, direct peer-to-peer file transfer session created from AccessFlows Mobile (or
+          another supported client) so one or more recipients can download files directly from the
+          sender's device via a <strong>Public Share</strong> link/QR code or an email-restricted
+          <strong>Private Share</strong>. The files themselves are never uploaded to or stored on our
+          servers.
         </dd>
 
         <dt>Pull</dt>
@@ -372,7 +386,9 @@
       </table>
       <p>
         A year costs ten months: the yearly price is the monthly price times ten, and the difference is
-        the two months the plan gives away.
+        the two months the plan gives away. Paid plans also unlock longer P2P Share expiration windows
+        (up to 1 hour on Starter, 12 hours on Pro, and 24 hours on Organisation) and higher recipient
+        email limits for Private P2P Shares, as shown in the app.
       </p>
       <p>
         <strong>An Organisation plan is sold to a team.</strong> It starts at two seats, and the quantity
@@ -486,6 +502,7 @@
       </p>
 
       <h2>7. What you share, and what sharing lets other people do</h2>
+      <h3>Collection shares (hosted)</h3>
       <p>
         A shared collection is stored on our servers so the people you shared it with can open it. What
         you publish is what leaves your machine: check it before you share it. A collection whose
@@ -523,6 +540,48 @@
         If you believe a shared collection should not be there, section 8 says how to have it reviewed.
       </p>
 
+      <h3>Direct peer-to-peer (P2P) file sharing</h3>
+      <p>
+        <strong>We do not store your shared files.</strong> When you create a P2P Share, the files stay
+        on your device and are transferred directly from your device to each recipient's device or
+        browser over an encrypted peer-to-peer connection. AccessFlows does not upload, store, copy,
+        cache or inspect the contents of those files on our servers. Where network firewalls or NAT
+        prevent a direct path, encrypted packets may pass transiently through a third-party relay server
+        solely to connect the two endpoints; the relay does not store file contents.
+      </p>
+      <ul>
+        <li>
+          <strong>Public Share vs Private Share.</strong> A <strong>Public Share</strong> lets anyone
+          who receives the link or scans the QR code download the files without signing in, until the
+          link expires or you stop sharing. A <strong>Private Share</strong> requires you to be signed
+          in, emails the link to the recipients you name, and requires each recipient to sign in with an
+          invited email address before your device releases any file.
+        </li>
+        <li>
+          <strong>You are solely responsible for what you share.</strong> Before starting a P2P Share,
+          you confirm that you have the legal right to share every selected file, that the content
+          complies with section 9 and the <a href="./acceptable-use.html">Acceptable Use Policy</a>, and
+          that you accept full responsibility for the shared content and for choosing Public or Private
+          access. We record the version of these terms you accepted and the time of acceptance with the
+          share session metadata.
+        </li>
+        <li>
+          <strong>Technical intermediary only — no screening or endorsement.</strong> Because we never
+          host or inspect P2P file contents, AccessFlows does not verify, endorse, or scan shared files
+          for viruses, malware, accuracy or legality.
+        </li>
+        <li>
+          <strong>Recipients download at their own risk.</strong> If you open a P2P share link and
+          download files from another person, you are responsible for trusting the sender and checking
+          any file before opening it.
+        </li>
+        <li>
+          <strong>Temporary sessions.</strong> A P2P Share works only while the sender's session is
+          active and before the link expires. Once expired or stopped, the link becomes unavailable, but
+          copies already downloaded by recipients remain on their devices.
+        </li>
+      </ul>
+
       <h2>8. Content that infringes, and how to report it</h2>
       <p>
         If something published through AccessFlows infringes your copyright or another right, or is
@@ -534,9 +593,12 @@
       </p>
       <p>
         We hide or remove content that a valid notice identifies, and we tell the account that published
-        it so that it can answer. We may also remove content we judge, reasonably, to break these terms
-        or the law, or to expose somebody's secrets. An account that keeps publishing infringing or
-        unlawful content loses Community sharing, and an account that keeps at it loses its account.
+        it so that it can answer. For P2P file shares — where we do not store the files — we may
+        immediately revoke and terminate the active share session and link (cutting off signaling and
+        relay access) upon receiving a valid notice or detecting abuse. We may also remove content or
+        terminate sessions we judge, reasonably, to break these terms or the law, or to expose
+        somebody's secrets. An account that keeps publishing or sharing infringing or unlawful content
+        loses sharing privileges, and an account that keeps at it loses its account.
       </p>
       <p>
         If you believe something of yours was removed by mistake, write to the same address with the link
@@ -633,12 +695,13 @@
       <h2>13. Acceptable use</h2>
       <p>
         The <a href="./acceptable-use.html">Acceptable Use Policy</a> says what may not be published,
-        stored or synchronised through the Service, what behaviour is not allowed, and what happens when
-        either is broken. <strong>It is part of these terms</strong>, and using an account means
-        following it. In short — and the policy governs if the two ever read differently — do not publish
-        what is unlawful or not yours to publish, do not put in the data section 9 refuses, do not share
-        credentials or arrange access for more people than the seats bought, and do not attack or
-        scrape the Service.
+        stored, synchronised or shared via P2P through the Service, what behaviour is not allowed, and
+        what happens when either is broken. <strong>It is part of these terms</strong>, and using an
+        account or any P2P sharing feature (with or without an account) means following it. In short —
+        and the policy governs if the two ever read differently — do not publish or share what is
+        unlawful or not yours to share, do not put in or transmit the data section 9 refuses, do not
+        distribute malware, do not share credentials or arrange access for more people than the seats
+        bought, and do not attack or scrape the Service.
       </p>
       <p>
         Using the application and the services must also comply with the export control and sanctions
@@ -692,7 +755,14 @@
       <p>
         The software and the services are provided <strong>as they are</strong>, without warranties of
         any kind beyond those the law does not let us exclude. We do not promise that the service will be
-        uninterrupted or error-free, or that a shared link will always be available.
+        uninterrupted or error-free, or that a shared link or peer-to-peer connection will always be
+        available.
+      </p>
+      <p>
+        We do not host, view, screen, endorse or warrant the legality, accuracy or safety (including
+        freedom from viruses or malware) of any files or other content shared by users, whether hosted
+        as a collection share or transferred directly peer-to-peer. Each user is solely responsible for
+        their own content and for deciding whether to trust and open content received from others.
       </p>
       <p>
         If you are a consumer, the statutory warranties of your country apply, and nothing here shortens
@@ -702,9 +772,11 @@
       <h2>18. Liability</h2>
       <p>
         To the extent the law allows, we are not liable for indirect or consequential loss, for lost
-        profit or lost data, or for what a third-party API you called, an AI provider you chose, or a
-        person who pulled your collection does with your material. Our total liability for a claim about
-        the paid service is limited to what you paid for it in the twelve months before the claim.
+        profit or lost data, for the contents, legality or safety of files or other material shared by
+        any user through P2P sharing or collection sharing, or for what a third-party API you called, an
+        AI provider you chose, or a recipient who pulled your collection or downloaded your shared files
+        does with your material or link. Our total liability for a claim about the paid service is
+        limited to what you paid for it in the twelve months before the claim.
       </p>
       <p>
         <strong>Nothing in these terms limits or excludes liability</strong> for death or personal injury
@@ -792,8 +864,9 @@
       <footer>
         See also the <a href="./privacy.html">Privacy Policy</a>, the <a href="./acceptable-use.html">Acceptable Use Policy</a>,
         the <a href="./sub-processors.html">sub-processors</a> and <a href="./security.html">security</a> pages. This page is
-        <code>Version 2026-11.6</code>, effective 26 November 2026: the account records the version it
-        accepted, and earlier texts are kept at <a href="./terms-2026-11-5.html">2026-11.5</a>,
+        <code>Version 2026-12.1</code>, effective 8 December 2026: the account and each P2P share session
+        record the version accepted, and earlier texts are kept at <a href="./terms-2026-11-6.html">2026-11.6</a>,
+        <a href="./terms-2026-11-5.html">2026-11.5</a>,
         <a href="./terms-2026-11-4.html">2026-11.4</a>,
         <a href="./terms-2026-11-3.html">2026-11.3</a>, <a href="./terms-2026-11-2.html">2026-11.2</a>
         and <a href="./terms-2026-11.html">2026-11</a>.

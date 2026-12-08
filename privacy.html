@@ -169,12 +169,13 @@
     <main>
       <p class="brand">AccessFlows</p>
       <h1>Privacy Policy</h1>
-      <p class="meta">Version 2026-11.7 · Effective 26 November 2026</p>
+      <p class="meta">Version 2026-12.1 · Effective 8 December 2026</p>
 
       <p class="lede">
-        AccessFlows is local-first: the responses you get back, your history and your secrets stay on
-        your machine. This page says exactly what leaves it — and only when you sign in, share something,
-        or turn on a feature that needs someone else's server.
+        AccessFlows is local-first: the responses you get back, your history, your secrets and the files
+        you share peer-to-peer stay on your devices and are never stored on our servers. This page says
+        exactly what leaves your device — and only when you sign in, share something, or turn on a
+        feature that needs a server.
       </p>
 
       <div class="who">
@@ -192,9 +193,9 @@
         </p>
       </div>
 
-      <h2>1. What never leaves your computer</h2>
+      <h2>1. What never leaves your device (or is never stored by us)</h2>
       <p>
-        These are stored locally, in the application's own store, and are not uploaded anywhere:
+        These stay locally on your computer or phone and are never uploaded to or stored on our servers:
       </p>
       <ul>
         <li>the responses your requests come back with, and the history of what you sent;</li>
@@ -203,6 +204,11 @@
           application's secret store;
         </li>
         <li>certificates and keys, and the files you keep inside a collection;</li>
+        <li>
+          <strong>the contents of files shared via direct peer-to-peer (P2P) file sharing</strong> —
+          they are sent directly from the sender's device to each recipient's device or browser, never
+          stored in our database or object storage;
+        </li>
         <li>your preferences, and the API key you give an AI provider.</li>
       </ul>
       <p>
@@ -263,6 +269,7 @@
       </p>
 
       <h2>3. What you share, and for whom</h2>
+      <h3>Collection shares (hosted)</h3>
       <p>
         A collection you share is uploaded so the people you shared it with can open it, together with the
         name and description you gave it. A private share is readable by the people you named, and a share
@@ -277,6 +284,30 @@
         Community shares of that account and deletes them 30 days later, unless it is restored first.
         Deleting your account removes everything of yours that our servers hold — see section 9 for what
         outlives it.
+      </p>
+
+      <h3>Direct peer-to-peer (P2P) file sharing</h3>
+      <p>
+        When you share files from AccessFlows Mobile using P2P file sharing, <strong>the files
+        themselves are never uploaded to or stored on our servers</strong>. File bytes travel directly
+        between the sender's device and each recipient's device or browser over an encrypted WebRTC data
+        channel. If network firewalls prevent a direct connection, encrypted packets pass transiently
+        through Cloudflare's TURN relay to bridge the connection; the relay does not store file payloads.
+      </p>
+      <p>
+        To coordinate the connection, enforce expiry and plan limits, send Private Share invitations,
+        and prevent abuse, our servers record only the following <strong>session metadata</strong> in
+        Supabase:
+      </p>
+      <ul>
+        <li>the random room identifier, bucket name, share link, and visibility (Public or Private);</li>
+        <li>for Private Share: the sender's account identifier and the invited recipient email addresses (used to send email invitations via Zoho Mail and verify that only invited accounts can access the session);</li>
+        <li>the number of files, declared total byte size, expiry timestamp, session status, aggregate download and unique-device counts, and whether a TURN relay was used;</li>
+        <li>the version of the Terms of Service the sender confirmed and the timestamp of acceptance.</li>
+      </ul>
+      <p>
+        Temporary WebRTC signaling messages (connection offers, answers and network candidates) pass
+        through Supabase Realtime to establish the peer connection and are not persisted as file data.
       </p>
 
       <h2>4. The account itself</h2>
@@ -359,8 +390,17 @@
         <tbody>
           <tr>
             <td>Supabase</td>
-            <td>accounts, the database, synchronised workspaces, shared collections, verification documents</td>
+            <td>accounts, the database (synchronised workspaces, shared collections, P2P share session metadata and terms acceptance records, verification documents), and real-time P2P connection signaling (never P2P file contents)</td>
             <td>Japan (Tokyo)</td>
+          </tr>
+          <tr>
+            <td>Cloudflare</td>
+            <td>
+              hosting of the marketing site and P2P web receiver (<code>/share</code>) on Cloudflare
+              Pages, and temporary TURN relay forwarding for encrypted P2P transfers when a direct peer
+              connection is blocked by firewalls — no file contents are stored
+            </td>
+            <td>Global edge network</td>
           </tr>
           <tr>
             <td>Creem</td>
@@ -375,8 +415,8 @@
           <tr>
             <td>Zoho</td>
             <td>
-              the mailboxes the service writes from and to — an email address, the text of a notice, and
-              whatever a person puts in a reply
+              the mailboxes the service writes from and to — account notices, Private P2P Share email
+              invitations, and whatever a person puts in a reply
             </td>
             <td>United States (Zoho Mail)</td>
           </tr>
@@ -439,6 +479,14 @@
         </thead>
         <tbody>
           <tr><td>The account, its workspace and its shares</td><td>until you delete the account</td></tr>
+          <tr>
+            <td>P2P share files</td>
+            <td>never stored on our servers (streamed peer-to-peer only while the session is active)</td>
+          </tr>
+          <tr>
+            <td>P2P share session metadata</td>
+            <td>session links expire automatically on schedule (up to 24 hours); metadata and terms-acceptance audit records are kept for operational and abuse-prevention purposes and cleared when the account is deleted or aged out</td>
+          </tr>
           <tr>
             <td>Verification documents</td>
             <td>90 days after the decision on the request, then the record and the files are removed</td>
@@ -534,7 +582,7 @@
 
       <footer>
         See also the <a href="./terms.html">Terms of Service</a>, the <a href="./acceptable-use.html">Acceptable Use Policy</a>, the <a href="./sub-processors.html">sub-processor list</a> and the <a href="./security.html">security page</a>. This page is
-        <code>Version 2026-11.7</code>, effective 26 November 2026.
+        <code>Version 2026-12.1</code>, effective 8 December 2026.
       </footer>
     </main>
   </body>

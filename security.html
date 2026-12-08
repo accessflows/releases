@@ -137,7 +137,7 @@
     <main>
       <p class="brand">AccessFlows</p>
       <h1>Security</h1>
-      <p class="meta">Version 2026-11.1 · Effective 26 November 2026</p>
+      <p class="meta">Version 2026-12.1 · Effective 8 December 2026</p>
 
       <p class="lede">
         What we actually do, in the order that matters. This page describes the deployment as it stands —
@@ -146,13 +146,16 @@
 
       <h2>1. The shape of the thing</h2>
       <p>
-        The application runs on your computer. Most of what you work on never reaches us: responses,
-        request history, certificates and files stay in the application's own store, and the requests you
-        send go from your machine to the endpoint you named, not through a proxy of ours.
+        The applications run on your computer and phone. Most of what you work on never reaches us:
+        responses, request history, certificates, local collection files, and the contents of files
+        shared via direct peer-to-peer (P2P) file sharing stay on your devices and are never stored on
+        our servers. API requests go from your machine to the endpoint you named, not through a proxy
+        of ours.
       </p>
       <p>
-        What does reach us is the account and what you choose to synchronise or share — collections,
-        requests, and environment values with secret-marked variables removed before they are queued.
+        What does reach us is the account, what you choose to synchronise or publish as a collection
+        share (collections, requests, and environment values with secret-marked variables removed before
+        they are queued), and minimal session metadata and signaling needed to connect P2P file shares.
       </p>
 
       <h2>2. Access to your data</h2>
@@ -174,9 +177,16 @@
           and the functions that use it verify the caller's own token first.
         </li>
         <li>
+          <strong>P2P Private Share access is verified server-side and by the sender.</strong> For a
+          Private P2P Share, the server verifies that the recipient is signed in with an invited email
+          address before issuing a short-lived HMAC-signed access ticket bound to that room and peer;
+          the sender's device verifies that ticket before releasing any file.
+        </li>
+        <li>
           <strong>Nobody here reads your workspace as a matter of course.</strong> We look at it when you
           ask us to, when a report of abuse or infringement needs an answer, or when the law requires it —
-          the privacy policy says the same.
+          the privacy policy says the same. For P2P file shares, we cannot read the files because they
+          are never stored on our servers.
         </li>
       </ul>
 
@@ -210,7 +220,13 @@
 
       <h2>5. In transit, and at rest</h2>
       <ul>
-        <li>Everything between the application and our servers is TLS; the mail path uses implicit TLS on the submission port.</li>
+        <li>Everything between the applications and our servers is TLS; the mail path uses implicit TLS on the submission port.</li>
+        <li>
+          <strong>Peer-to-peer file transfers</strong> are encrypted in transit between the sender's
+          device and each recipient's device or browser using WebRTC DTLS. When a direct path is blocked
+          by NAT or firewalls, encrypted packets pass transiently through Cloudflare's TURN relay and
+          are never written to server storage.
+        </li>
         <li>
           Data at rest sits in Supabase's managed Postgres and object storage in Tokyo, under their
           encryption.
@@ -261,7 +277,7 @@
         the <a href="./privacy.html">Privacy Policy</a>, the
         <a href="./acceptable-use.html">Acceptable Use Policy</a> and the
         <a href="./sub-processors.html">sub-processor list</a>. This page is
-        <code>Version 2026-11.1</code>, effective 26 November 2026.
+        <code>Version 2026-12.1</code>, effective 8 December 2026.
       </footer>
     </main>
   </body>
